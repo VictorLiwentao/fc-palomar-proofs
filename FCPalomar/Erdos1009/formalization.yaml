@@ -27,7 +27,7 @@ sources:
   - title: "Some unsolved problems in graph theory and combinatorial analysis"
     authors:
       - "Paul Erdős"
-    id: "Combinatorial Mathematics and its Applications (Oxford 1969), Academic Press 1971, 97-109"
+    id: "Combinatorial Mathematics and its Applications (Proc. Conf., Oxford, 1969), 1971, 97-109"
     type: "paper"
     location: "p. 98"
     relationship: "formalizes"
@@ -91,16 +91,16 @@ fidelity:
   divergences: >-
     None. The Challenge copies the Formal Conjectures statement and definitions
     verbatim; only the FormalConjecturesUtil import, attributes, test lemmas and
-    docstrings are omitted.
+    unrelated declarations are left out.
 
 review:
   status: "self-assessed"
   reviewers: []
   notes: >-
-    Agent checks only: strict build with no warnings, axiom check of the selected
-    theorems, verbatim comparison of the copied definitions and statement, and an
-    independent agent review of source fidelity. No human review beyond Wentao Li is
-    claimed.
+    Checks by AI agents only: a strict build with no warnings, an axiom check of the
+    selected theorems, a check that the Challenge declarations appear verbatim in
+    Solution, and a review of the statement against its source by a separate agent. No
+    independent human review is claimed.
 
 alignment:
   namespace: "Erdos1009"
