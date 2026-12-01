@@ -79,8 +79,8 @@ review:
   reviewers: []
   notes: >-
     Agent checks only: strict build with no warnings, axiom check of the selected
-    theorems, verbatim comparison of the copied definitions and statement, and an
-    independent agent review of source fidelity. No human review beyond Wentao Li is
+    theorems, a check that the Challenge declarations appear verbatim in Solution, and
+    an independent agent review of source fidelity. No human review beyond Wentao Li is
     claimed.
 
 alignment:

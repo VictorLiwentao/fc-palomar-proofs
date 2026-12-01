@@ -25,7 +25,7 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       States the problem and the g.f.
-  - title: "Congruence Jumping in Polynomial Divisibility Systems"
+  - title: "Congruence Jumping in Polynomial Divisibility Systems: Arithmetic Structure and Solution Sets"
     authors:
       - "Max A. Alekseyev"
       - "D. I. Khomovsky"
@@ -93,8 +93,8 @@ review:
   reviewers: []
   notes: >-
     Agent checks only: strict build with no warnings, axiom check of the selected
-    theorems, verbatim comparison of the copied definitions and statement, and an
-    independent agent review of source fidelity. No human review beyond Wentao Li is
+    theorems, a check that the Challenge declarations appear verbatim in Solution, and
+    an independent agent review of source fidelity. No human review beyond Wentao Li is
     claimed.
 
 alignment:
