@@ -1,0 +1,207 @@
+version: "v0.4"
+
+project:
+  name: "OEIS A381355: divisibility by the n-th prime (Hanna's conjecture)"
+  description: >-
+    Let F(x) be the generating function of OEIS A381353, with F(0) = 1, [x]F(x) = 1 and
+    [x^n] F(x)^prime(n) = 0 for n > 1. Paul D. Hanna conjectured that the coefficients
+    a(n) of x F'(x)/F(x), OEIS A381355, are divisible by prime(n) for every n > 1. The
+    package proves this conjecture.
+  authors:
+    - "Wentao Li"
+  responsible_maintainers:
+    - "Wentao Li"
+  license: "Apache-2.0"
+
+sources:
+  - title: "OEIS A381355"
+    authors:
+      - "Paul D. Hanna"
+    id: "https://oeis.org/A381355"
+    type: "web discussion"
+    location: "entry of March 11, 2025, comments (revision 13)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Defines a(n) by A(x) = x F'(x)/F(x), where F is the g.f. of A381353, and states
+      the conjecture that prime(n) divides a(n) for n > 1. The entry still calls it a
+      conjecture. The proof here is by Wentao Li. It was in
+      VictorLiwentao/lean-oeis-proofs at commit 0a23974e (October 9, 2026), which
+      formal-conjectures issue #7093 and pull request #7095 linked on October 10, 2026.
+      The later independent proofs are listed below and under related_formalizations.
+  - title: "OEIS A381353"
+    authors:
+      - "Paul D. Hanna"
+    id: "https://oeis.org/A381353"
+    type: "web discussion"
+    location: "entry of March 11, 2025, name line, comments and PARI program (revision 19)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Defines F by [x^n] F(x)^prime(n) = 0 for n > 1; the PARI program fixes F(0) = [x]F
+      = 1 and gives the recurrence that f copies. Its comment states the same
+      divisibility as an observation.
+  - title: "Open problem (preregistration): prove Paul D. Hanna’s OEIS A381355 COMMENTS prime-index divisibility"
+    authors:
+      - "The Omega Institute trureturing contributors"
+    id: "https://github.com/the-omega-institute/trureturing/issues/23982"
+    type: "web discussion"
+    location: "issue body, Proof outline, October 30, 2026"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      An AI-produced preregistration (it names a Claude Code orchestrator and codex
+      research seats) with a complete informal proof by the same route: Frobenius
+      divisibility of the low coefficients of B^q, the exact correction step, and the
+      identity q L F^q = x (F^q)' with q cancelled in ℤ. It also covers any prime
+      schedule q_n > n and any integer slope. It was posted about three weeks after the
+      proof here was public; its literature screen did not find the proof here. Its Lean
+      proof is trureturing pull request #26842 (see related_formalizations).
+  - title: "Prime-index divisibility in Hanna's OEIS A381355: Revision 13, COMMENTS, and shifted-power siblings"
+    authors:
+      - "Haobo Ma"
+      - "Wenlin Zhang"
+    id: "https://doi.org/10.5281/zenodo.24406600"
+    type: "paper"
+    location: "Zenodo record 24406600, version 2 (created November 20, 2026; the PDF is dated November 6, 2026), Theorem 2 and Corollary 3"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      An unrefereed preprint. Theorem 2 proves, for every integer c and exponents m_n
+      with gcd(m_n, n!) = 1, that [x^n] F^(m_n) = 0 (n >= 2) with F(0) = 1, [x]F = c has
+      exactly one rational solution, that it is integral, and that m_n divides [x^(n-1)]
+      F'/F; Corollary 3 is Hanna's conjecture. It contains no Lean and cites
+      trureturing's Lean proof, not the proof here. It appeared after the proof here was
+      public.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/OEIS/381355.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/c46d44096e5ae5cac330a549718bcc8c6dede93b/FormalConjectures/OEIS/381355.lean"
+    relationship: "builds-on"
+    note: >-
+      The Challenge copies primeN, f, series, a and the statement of conjecture from
+      this file at commit c46d4409, changing only `derivative ℤ series` to `derivative
+      series` in a for Mathlib ccbef15e. At that commit the theorem is `research solved`
+      with `sorry`, and its formal_proof attribute links the earlier Lean proof in
+      VictorLiwentao/lean-oeis-proofs.
+  - title: "VictorLiwentao/lean-oeis-proofs: LeanOeisProofs/NewProofs/A381355.lean"
+    authors:
+      - "Wentao Li"
+    id: "https://github.com/VictorLiwentao/lean-oeis-proofs/blob/0a23974e54b90afd1453ef02c27cf8f617bad940/LeanOeisProofs/NewProofs/A381355.lean"
+    relationship: "builds-on"
+    note: >-
+      The earlier Lean 4.34 version of this proof (theorem A381355.primeN_dvd_a), linked
+      from the upstream formal_proof attribute of OeisA381355.conjecture. This package
+      ports it to Lean 4.35 and the Formal Conjectures definitions.
+  - title: "the-omega-institute/trureturing: D5/S1/Recurrence/Invariants/HannaPrimeIndexLogDivisibility.lean"
+    authors:
+      - "The Omega Institute trureturing contributors"
+    id: "https://github.com/the-omega-institute/trureturing/blob/5d7ab66d0e11d7ff962b4a132ee71001c55a9fa0/D5/S1/Recurrence/Invariants/HannaPrimeIndexLogDivisibility.lean"
+    relationship: "independent"
+    note: >-
+      An independent Lean proof (theorem result), merged in pull request #26842 on
+      November 5, 2026. It states existence of a rational source series and, for every
+      such series and n > 1, divisibility of [x^(n-1)] F'/F by the n-th prime. The pull
+      request says that AI agents (codex-cli seats under a Claude Code orchestrator)
+      wrote it.
+  - title: "lefttosolve2/open-math-agents: oeis-a381355"
+    authors:
+      - "Salofe"
+    id: "https://github.com/lefttosolve2/open-math-agents/pull/29043"
+    relationship: "independent"
+    note: >-
+      An independent Lean proof of a statement written by Volkopat (pull request
+      #24696): every integral F with F(0) = 1, A F = x F' and [x^n] F^prime(n) = 0 for n
+      > 1 has prime(n) dividing [x^n] A. Both pull requests are marked merged on
+      November 28, 2026. The proof pull request says Claude Code wrote it.
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B83"
+    - "13F25"
+
+status:
+  scope: >-
+    The selected theorem is OeisA381355.conjecture, with primeN, f, series and a copied
+    from the Formal Conjectures file; a is adapted to the current Mathlib signature of
+    PowerSeries.derivative (see divergences). The Solution also proves that series
+    satisfies the defining equations of A381353 (coeff_series_pow_primeN) and is the
+    only integral series with constant and linear coefficients 1 that does
+    (series_unique); these theorems are not selected.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "OeisA381355.conjecture"
+      file: "FCPalomar/OeisA381355/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "FCPalomar/OeisA381355/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "Cursor"
+      tool_setup: >-
+        An AI agent in Cursor developed the original Lean proof under the direction of
+        Wentao Li (private research commit of September 12, 2026). Wentao Li recalls
+        that the model was Grok (xAI); the exact model was not recorded. Wentao Li
+        published the proof in VictorLiwentao/lean-oeis-proofs at commit 0a23974e54b9,
+        adding the uniqueness theorem.
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code (Anthropic) ported the earlier development to Lean v4.35.0, Mathlib
+        ccbef15e and the Formal Conjectures definitions, and wrote this package, under
+        the direction of Wentao Li. Wentao Li is the human author and maintainer.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material. The mathematics is credited to the original authors
+    listed under sources.
+
+fidelity:
+  divergences: >-
+    One change to the copied definitions. Upstream, a writes `derivative ℤ series`:
+    Formal Conjectures uses Mathlib for Lean 4.33.1, where PowerSeries.derivative takes
+    the coefficient ring explicitly. In Mathlib ccbef15e the ring is implicit, so the
+    Challenge writes `derivative series`. Both denote the formal derivative of series
+    over ℤ. Otherwise the Challenge copies the Formal Conjectures statement and
+    definitions verbatim; it leaves out the FormalConjecturesUtil import, attributes,
+    the set_option line for the Formal Conjectures linter, and the API and test lemmas.
+    As upstream, f follows the PARI recurrence of A381353 with integer division by
+    prime(n); the Solution proves that the division is exact, so series satisfies the
+    defining equations of A381353 (coeff_series_pow_primeN).
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Checks by AI agents only: a strict build with no warnings, an axiom check of the
+    selected theorems, a check that the Challenge declarations appear verbatim in
+    Solution, and a review of the statement against its source by a separate agent. No
+    independent human review is claimed.
+
+alignment:
+  namespace: "OeisA381355"
+  statements:
+    - source: >-
+        Let F be the g.f. of A381353, with F(0) = [x]F = 1 and [x^n] F(x)^prime(n) = 0
+        for n > 1, and let a(n) = [x^n] x F'(x)/F(x). Conjecture: a(n) is divisible by
+        prime(n) for n > 1.
+      lean: "OeisA381355.conjecture"
+      module: "FCPalomar.OeisA381355.Solution"
+      status: "proved"

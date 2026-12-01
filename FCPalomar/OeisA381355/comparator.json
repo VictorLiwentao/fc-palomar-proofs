@@ -1,0 +1,13 @@
+{
+  "challenge_module": "FCPalomar.OeisA381355.Challenge",
+  "solution_module": "FCPalomar.OeisA381355.Solution",
+  "theorem_names": [
+    "OeisA381355.conjecture"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
