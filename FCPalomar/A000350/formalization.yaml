@@ -24,7 +24,33 @@ sources:
     note: >-
       The Lean proof is Alekseyev's argument via F(3·2^k + n) ≡ F(n) (mod 2^(k+1)).
 
-related_formalizations: []
+related_formalizations:
+  - title: "lefttosolve2/open-math-agents: statements/oeis-a000350.lean"
+    authors:
+      - "Heart-galaxy"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/0451ba199b2e5876200fe5db4f99ee1973c51a70/statements/oeis-a000350.lean"
+    relationship: "independent"
+    note: >-
+      Later independent work, merged after this package became public on November 12,
+      2026. A Lean statement of the same binary comment: for a positive
+      index m, the binary expansion of F(m) ends with that of m if and only if m is 1
+      or 5. This package's statement also covers m = 0 and was written separately. It
+      was merged in pull request #6643 on November 27, 2026; the pull request names
+      Codex (gpt-6) as its agent.
+  - title: "lefttosolve2/open-math-agents: proofs/oeis-a000350.lean"
+    authors:
+      - "Salofe"
+      - "ilpoli"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/0451ba199b2e5876200fe5db4f99ee1973c51a70/proofs/oeis-a000350.lean"
+    relationship: "independent"
+    note: >-
+      Later independent work, merged after this package became public on November 12,
+      2026. A Lean proof of the statement above, following Alekseyev's
+      2009 argument. Salofe's proof was merged in pull request #8383 on November 27,
+      2026, and pull request #120940 by ilpoli shortened it on December 1, 2026; they
+      name Claude Code and Codex (gpt-6.2-astra) as their agents. Pull requests #2642
+      and #8007 are open, and #4705 and #8037 were closed without merging. This
+      package does not use any of them.
 
 classification:
   arxiv:

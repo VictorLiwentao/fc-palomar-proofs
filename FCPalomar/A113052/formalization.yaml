@@ -34,7 +34,22 @@ sources:
     note: >-
       The p = 3 case.
 
-related_formalizations: []
+related_formalizations:
+  - title: "lefttosolve2/open-math-agents: proofs/oeis-a113052.lean"
+    authors:
+      - "npnelson"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/68e2b96b4bf6796965851894276d135781161e4e/proofs/oeis-a113052.lean"
+    relationship: "independent"
+    note: >-
+      Later independent work, merged after this package became public on November 12,
+      2026. A Lean proof (theorem FussCatalan113052Proof.result) of the
+      all-primes statement: for every prime p and every n, the integer quotient
+      C(pn, n)/((p−1)n+1) is 1 modulo p when n = (p^k−1)/(p−1) and 0 otherwise. It
+      uses a similar route: exact division, Lucas' theorem and strong induction on n.
+      It was merged in pull request #35168 on November 28, 2026, and replaced an
+      earlier proof of the same file merged that day in pull request #15224. Pull
+      request #35168 names Claude Code (claude-fable-5-2) as its agent. This package
+      does not use it.
 
 classification:
   arxiv:
@@ -114,8 +129,8 @@ alignment:
       module: "FCPalomar.A113052.Solution"
       status: "proved"
     - source: >-
-        For prime p, C(pn,n)/((p−1)n+1) mod p is the indicator of the base-p repunits
-        (p^k−1)/(p−1).
+        The p = 3 case (A113047): for every n ≥ 0, C(3n,n)/(2n+1) is a natural number,
+        and modulo 3 it is 1 when n = (3^j−1)/2 for some j ≥ 0 and 0 otherwise.
       lean: "OeisA113052.a113047"
       module: "FCPalomar.A113052.Solution"
       status: "proved"
