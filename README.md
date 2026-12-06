@@ -87,7 +87,7 @@ The selected project is the repository root.
 | [`OeisA372211`](FCPalomar/OeisA372211/README.md) | OEIS A372211–A372213 and A351859: Bala's p^(3k) towers for [x^(rN)] f^(sN) | 12 |
 | [`OeisA376465`](FCPalomar/OeisA376465/README.md) | OEIS A376465: Bala's p^(3r) tower holds and the shifted tower fails | 2 |
 | [`OeisA381355`](FCPalomar/OeisA381355/README.md) | OEIS A381355: divisibility by the n-th prime (Hanna's conjecture) | 1 |
-| [`OeisDisproofs`](FCPalomar/OeisDisproofs/README.md) | Counterexamples to five OEIS conjectures (A333564, A034171, A298799, A382407, A399793) | 8 |
+| [`OeisDisproofs`](FCPalomar/OeisDisproofs/README.md) | Counterexamples to three OEIS congruence conjectures of Peter Bala (A333564, A034171, A298799) | 4 |
 | [`OhbaERT`](FCPalomar/OhbaERT/README.md) | Erdős–Rubin–Taylor: complete multipartite graphs with parts of size 2 are k-choosable | 1 |
 | [`OneTwoThree`](FCPalomar/OneTwoThree/README.md) | The 1-2-3 conjecture with weights 1..5 (Kalkowski–Karoński–Pfender) | 2 |
 | [`Reconstruction`](FCPalomar/Reconstruction/README.md) | Graph reconstruction: disconnected graphs (Kelly) and the Lovász and Müller edge bounds | 3 |

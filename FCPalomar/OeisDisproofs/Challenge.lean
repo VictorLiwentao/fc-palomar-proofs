@@ -19,7 +19,7 @@ module
 public import Mathlib
 
 /-!
-# Challenge: counterexamples to five OEIS conjectures
+# Challenge: counterexamples to three OEIS conjectures of Peter Bala
 
 Each section states one conjecture from an OEIS entry, with the entry's definitions, and asks
 for its negation. Each refutation is a finite computation.
@@ -40,17 +40,6 @@ for its negation. Each refutation is a finite computation.
   that is not of the form $mp + k$ with $0 \le m \le (p-1)/3$ and $1 \le k \le (p-1)/3$.
 * **A298799** (P. Bala). For the expansion $a(n)$ of $(1-27x)^{-1/9}$, the same statement
   for primes $p \equiv 1 \pmod 9$, with $(p-1)/9$ in place of $(p-1)/3$.
-* **A382407** (F. Huber). For the number $a(n)$ of partitions $n = x + y + z$ into positive
-  integers with $xy + yz + zx$ a perfect square, Huber conjectures that $a(k) = 0$ if and only
-  if $k \in \{2, 4, 8, 13\} \cup \mathrm{A000244} \cup \mathrm{A005030}$, that is,
-  $k = 2, 4, 8, 13$, $k = 3^j$ or $k = 5 \cdot 3^j$ with $j \ge 0$. A second statement asks
-  for the "if" direction with $10$ added to the set.
-* **A399793** (Y. Xie). A finite set $S$ of positive integers is good if some
-  $f : S \to \{-1, 1\}$ has $\lvert\sum_{x \in S} x f(x)\rvert \le 1$, and bad otherwise. Let
-  $a(n)$ be the largest size of a bad subset of $\{1, \dots, n\}$, and let
-  $\ell(n) = \lfloor n/2 \rfloor$ if $n \equiv 2, 3, 4, 5 \pmod 8$ and
-  $\ell(n) = \lfloor n/2 \rfloor - 1$ otherwise. The entry has $a(n) \ge \ell(n)$ and
-  conjectures equality for $n \ge 13$.
 
 The sequences A034171 and A298799 are defined over $\mathbb{Q}$. Their values are integers, so
 a congruence modulo $p^2$ says that the difference is $p^2$ times an integer.
@@ -63,8 +52,6 @@ The `sorry`s mark the statements to be proved; they are not proofs.
   revisions 2, 3 and 24).
 - Peter Bala, comments in [A034171](https://oeis.org/A034171) and
   [A298799](https://oeis.org/A298799), December 23, 2019.
-- Felix Huber, [A382407](https://oeis.org/A382407), April 4, 2025.
-- Yifan Xie, [A399793](https://oeis.org/A399793), September 12, 2026.
 -/
 
 @[expose] public section
@@ -145,71 +132,6 @@ theorem not_conj298799 (A : ℚ⟦X⟧) (hA : IsGF298799 A) : ¬ Conj298799 (fun
   sorry
 
 end A298799
-
-section A382407
-
-/-- The partitions $n = x + y + z$ into positive integers with $xy + yz + zx$ a perfect square,
-as the triples $(x, y, z)$ with $1 \le x \le y \le z$. -/
-def partitions382407 (n : ℕ) : Finset (ℕ × ℕ × ℕ) :=
-  (Finset.Icc 1 n ×ˢ Finset.Icc 1 n ×ˢ Finset.Icc 1 n).filter fun t =>
-    t.1 ≤ t.2.1 ∧ t.2.1 ≤ t.2.2 ∧ t.1 + t.2.1 + t.2.2 = n ∧
-      IsSquare (t.1 * t.2.1 + t.2.1 * t.2.2 + t.1 * t.2.2)
-
-/-- OEIS A382407: the number of partitions $n = x + y + z$ into positive integers with
-$xy + yz + zx$ a perfect square. -/
-def a382407 (n : ℕ) : ℕ := (partitions382407 n).card
-
-/-- Huber's set $\{2, 4, 8, 13\} \cup \mathrm{A000244} \cup \mathrm{A005030}$, where
-$\mathrm{A000244} = \{3^j : j \ge 0\}$ and $\mathrm{A005030} = \{5 \cdot 3^j : j \ge 0\}$. -/
-def huberSet : Set ℕ := {2, 4, 8, 13} ∪ Set.range (3 ^ ·) ∪ Set.range (5 * 3 ^ ·)
-
-/-- Huber's conjecture in OEIS A382407 (offset $1$): for $k \ge 1$, $a(k) = 0$ if and only if
-$k$ lies in his set. -/
-def Conj382407 : Prop := ∀ k : ℕ, 1 ≤ k → (a382407 k = 0 ↔ k ∈ huberSet)
-
-/-- Huber's conjecture in OEIS A382407 is false. -/
-theorem not_conj382407 : ¬ Conj382407 := by
-  sorry
-
-/-- The "if" direction with $10$ added: if
-$k \in \{2, 4, 8, 10, 13\} \cup \{3^j\} \cup \{5 \cdot 3^j\}$, then $a(k) = 0$. -/
-theorem a382407_eq_zero_of_mem (k : ℕ)
-    (hk : k ∈ ({2, 4, 8, 10, 13} : Set ℕ) ∪ Set.range (3 ^ ·) ∪ Set.range (5 * 3 ^ ·)) :
-    a382407 k = 0 := by
-  sorry
-
-end A382407
-
-section A399793
-
-/-- A finite set $S$ of positive integers is good if some $f : S \to \{-1, 1\}$ has
-$\lvert\sum_{x \in S} x f(x)\rvert \le 1$. Here $f$ is a function on $\mathbb{N}$ whose values
-on $S$ are $\pm 1$. -/
-def IsGood399793 (S : Finset ℕ) : Prop :=
-  ∃ f : ℕ → ℤ, (∀ x ∈ S, f x = 1 ∨ f x = -1) ∧ |∑ x ∈ S, (x : ℤ) * f x| ≤ 1
-
-/-- OEIS A399793: the largest size of a bad subset of $\{1, \dots, n\}$. -/
-noncomputable def a399793 (n : ℕ) : ℕ :=
-  sSup {k | ∃ S ⊆ Finset.Icc 1 n, S.card = k ∧ ¬ IsGood399793 S}
-
-/-- The lower bound in OEIS A399793: $\lfloor n/2 \rfloor$ if $n \equiv 2, 3, 4, 5 \pmod 8$,
-and $\lfloor n/2 \rfloor - 1$ otherwise. -/
-def ell399793 (n : ℕ) : ℕ :=
-  if n % 8 = 2 ∨ n % 8 = 3 ∨ n % 8 = 4 ∨ n % 8 = 5 then n / 2 else n / 2 - 1
-
-/-- The conjecture in OEIS A399793: $a(n) = \ell(n)$ for every $n \ge 13$. -/
-def Conj399793 : Prop := ∀ n : ℕ, 13 ≤ n → a399793 n = ell399793 n
-
-/-- For $13 \le n \le 17$, $a(n) > \ell(n)$. -/
-theorem ell399793_lt_a399793 (n : ℕ) (h₁ : 13 ≤ n) (h₂ : n ≤ 17) :
-    ell399793 n < a399793 n := by
-  sorry
-
-/-- The conjecture in OEIS A399793 is false. -/
-theorem not_conj399793 : ¬ Conj399793 := by
-  sorry
-
-end A399793
 
 end OeisDisproofs
 
