@@ -1,6 +1,6 @@
 # Lean proofs of Formal Conjectures statements, packaged for Palomar
 
-This repository holds 72 independent [Palomar](https://palomar-registry.org/) packages.
+This repository holds 76 independent [Palomar](https://palomar-registry.org/) packages.
 Each package proves statements from
 [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures),
 or statements proposed for it, in Lean 4 with Mathlib. The mathematics in every package is due to
@@ -46,6 +46,7 @@ The selected project is the repository root.
 | [`A396843`](FCPalomar/A396843/README.md) | OEIS A396843: integral construction and oddness (Hanna's conjecture) | 2 |
 | [`BellPeriod`](FCPalomar/BellPeriod/README.md) | Bell numbers modulo a prime are periodic with period (p^p−1)/(p−1) (Touchard, Hall) | 6 |
 | [`BurningPath`](FCPalomar/BurningPath/README.md) | The burning number of a path | 1 |
+| [`CooksonHills`](FCPalomar/CooksonHills/README.md) | Cookson Hills series: convergence from the Flint Hills series | 1 |
 | [`DiracJoin`](FCPalomar/DiracJoin/README.md) | Dirac's joins of odd cycles: Erdős Problems 917 (Dirac, Erdős 3 \| k) and 1032 (Dirac 6-critical) | 3 |
 | [`Erdos1009`](FCPalomar/Erdos1009/README.md) | Erdős Problem 1009: Sauer's example | 1 |
 | [`Erdos1111`](FCPalomar/Erdos1111/README.md) | Erdős Problem 1111: Wagon's bound | 1 |
@@ -61,9 +62,12 @@ The selected project is the repository root.
 | [`Erdos983`](FCPalomar/Erdos983/README.md) | Erdős Problem 983: the Erdős–Straus upper bound f(π(n)+1, n) <= 2π(√n)+1 | 1 |
 | [`GowersLongPow`](FCPalomar/GowersLongPow/README.md) | Gowers–Long: F(n) = n^α implies F(m) >= m^β eventually for β < α | 1 |
 | [`GowersLongSquare`](FCPalomar/GowersLongSquare/README.md) | Gowers–Long: F(n) ≥ n^{3/2} when n is a perfect square | 1 |
+| [`Green93`](FCPalomar/Green93/README.md) | Ben Green's Open Problem 93: the Odlyzko–Poonen conjecture (Kogler) | 1 |
 | [`Kolberg`](FCPalomar/Kolberg/README.md) | Kolberg's theorem: the partition function takes each parity infinitely often | 1 |
+| [`KotheMatrix`](FCPalomar/KotheMatrix/README.md) | The Köthe conjecture is false, in Köthe's form and in Krempa's matrix forms | 5 |
 | [`MeynielTree`](FCPalomar/MeynielTree/README.md) | Meyniel's conjecture for trees: trees are cop-win | 1 |
 | [`MosN8`](FCPalomar/MosN8/README.md) | McCarthy–Osburn–Straub Conjecture 1.3 for σ₈, with a shifted companion | 2 |
+| [`OQP40ChaLee`](FCPalomar/OQP40ChaLee/README.md) | Open Quantum Problem 40: the upper bound of the refined BMV conjecture fails (Cha and Lee) | 1 |
 | [`OeisA000464`](FCPalomar/OeisA000464/README.md) | OEIS A000464: Bala's conjectures for sin x / cos 2x; conjecture 1) refuted and corrected, with the period λ(k) | 17 |
 | [`OeisA002439`](FCPalomar/OeisA002439/README.md) | OEIS A002439: Bala's conjectures 3)–5) and the formula mod 1152; conjecture 6) refuted, with its exact range | 14 |
 | [`OeisA003024`](FCPalomar/OeisA003024/README.md) | OEIS A003024 and A188457: Bala's exp-integrality conjectures, with Gauss congruences for every q | 4 |

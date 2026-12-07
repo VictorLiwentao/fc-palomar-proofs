@@ -1,0 +1,13 @@
+{
+  "challenge_module": "FCPalomar.Green93.Challenge",
+  "solution_module": "FCPalomar.Green93.Solution",
+  "theorem_names": [
+    "Green93.green_93"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

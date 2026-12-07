@@ -1,0 +1,13 @@
+{
+  "challenge_module": "FCPalomar.OQP40ChaLee.Challenge",
+  "solution_module": "FCPalomar.OQP40ChaLee.Solution",
+  "theorem_names": [
+    "OpenQuantumProblem40.refined_bmv.parts.upper"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

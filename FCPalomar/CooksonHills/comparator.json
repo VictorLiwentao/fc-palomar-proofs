@@ -1,0 +1,13 @@
+{
+  "challenge_module": "FCPalomar.CooksonHills.Challenge",
+  "solution_module": "FCPalomar.CooksonHills.Solution",
+  "theorem_names": [
+    "FlintCooksonHills.cookson_hills_series_converges_of_flint_hills"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

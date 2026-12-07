@@ -1,0 +1,116 @@
+version: "v0.4"
+
+project:
+  name: "Open Quantum Problem 40: the upper bound of the refined BMV conjecture fails (Cha and Lee)"
+  description: >-
+    There are 3x3 positive semidefinite complex matrices A, B with tr(A^5 B^5) < p_55(A,
+    B), where p_nm(A, B) is the average trace of the words with n letters A and m
+    letters B. This disproves the upper bound of Hägele's refinement of the
+    Bessis-Moussa-Villani conjecture (Open Quantum Problem 40), using the one-parameter
+    family of Cha and Lee.
+  authors:
+    - "Wentao Li"
+  responsible_maintainers:
+    - "Wentao Li"
+  license: "Apache-2.0"
+
+sources:
+  - title: "One-parameter counterexamples to the refined Bessis-Moussa-Villani conjecture"
+    authors:
+      - "Hyunho Cha"
+      - "Jungwoo Lee"
+    id: "arXiv:2603.19927"
+    type: "paper"
+    location: "Section II (Proposition 1) and Corollary 2"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Gives the family A_x, B_x and shows that p_nm(A_x, B_x) / tr(A_x^n B_x^m) is
+      unbounded as x -> 0 for n, m >= 5. The Lean proof uses n = m = 5 and x = 10^-4,
+      conjugated by diag(1, -1, 1) and scaled by 10^4, and compares the full word sum
+      with one word.
+  - title: "Refinement of the Bessis-Moussa-Villani conjecture"
+    authors:
+      - "Open Quantum Problems, IQOQI Vienna"
+    id: "https://oqp.iqoqi.oeaw.ac.at/refinement-of-the-bessis-moussa-villani-conjecture"
+    type: "web discussion"
+    location: "Problem 40"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      States the conjectured inequalities tr(A^n B^m) >= p_nm(A, B) >= tr exp(n log A +
+      m log B), due to D. Hägele.
+
+related_formalizations: []
+
+classification:
+  arxiv:
+    - "math.FA"
+    - "quant-ph"
+  msc2020:
+    - "15A45"
+    - "47A63"
+    - "81P45"
+
+status:
+  scope: >-
+    The selected theorem is OpenQuantumProblem40.refined_bmv.parts.upper, the negation
+    of the upper bound for all positive semidefinite A, B and all n, m. The lower bound
+    of Problem 40 is not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "OpenQuantumProblem40.refined_bmv.parts.upper"
+      file: "FCPalomar/OQP40ChaLee/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "FCPalomar/OQP40ChaLee/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code (Anthropic) wrote the Lean proof and this package under the
+        direction of Wentao Li, with independent agent review of the statement against
+        its source. Wentao Li is the human author and maintainer.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material. The mathematics is credited to the original authors
+    listed under sources.
+
+fidelity:
+  divergences: >-
+    None. The statement is new: it was written for this package from the source and is
+    proposed for Formal Conjectures as FormalConjectures/OpenQuantumProblems/40.lean
+    with the same declarations. The Challenge leaves out only the FormalConjecturesUtil
+    import, attributes, test lemmas and unrelated declarations of that file.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Checks by AI agents only: a strict build with no warnings, an axiom check of the
+    selected theorems, a check that the Challenge declarations appear verbatim in
+    Solution, and a review of the statement against its source by a separate agent. No
+    independent human review is claimed.
+
+alignment:
+  namespace: "OpenQuantumProblem40"
+  statements:
+    - source: >-
+        For n = m = 5 and small x > 0, the Cha-Lee matrices A_x, B_x are positive
+        semidefinite and p_55(A_x, B_x) > tr(A_x^5 B_x^5), so tr(A^n B^m) >= p_nm(A, B)
+        fails.
+      lean: "OpenQuantumProblem40.refined_bmv.parts.upper"
+      module: "FCPalomar.OQP40ChaLee.Solution"
+      status: "proved"

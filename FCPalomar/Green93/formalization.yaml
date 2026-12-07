@@ -1,0 +1,137 @@
+version: "v0.4"
+
+project:
+  name: "Ben Green's Open Problem 93: the Odlyzko–Poonen conjecture (Kogler)"
+  description: >-
+    The probability that 1 + a_1 x + ... + a_{n-1} x^{n-1} + x^n is irreducible, for
+    independent uniform a_i in {0, 1}, tends to 1 (Kogler 2026, Theorem 1.1). The proof
+    is Kogler's Lean formalization, vendored and bridged to the Formal Conjectures
+    statement green_93.
+  authors:
+    - "Wentao Li"
+  responsible_maintainers:
+    - "Wentao Li"
+  license: "Apache-2.0"
+
+sources:
+  - title: "The Odlyzko–Poonen conjecture on irreducibility of random polynomials"
+    authors:
+      - "Constantin Kogler"
+    id: "https://arxiv.org/abs/2609.26771"
+    type: "paper"
+    location: "Theorem 1.1"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves that the irreducibility probability tends to 1, with reducibility
+      probability sqrt(2/(pi n)) + O(1/n).
+  - title: "100 open problems"
+    authors:
+      - "Ben Green"
+    id: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.93"
+    type: "web discussion"
+    location: "Problem 93"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      States the question formalized by green_93.
+
+related_formalizations:
+  - title: "ckkogler/odlyzko-poonen-lean"
+    authors:
+      - "Constantin Kogler"
+    id: "https://github.com/ckkogler/odlyzko-poonen-lean/tree/e79540e23d591907eed55268f1ada10340d1de69"
+    relationship: "adapts"
+    note: >-
+      The 181 files under FCPalomar/Green93/OdlyzkoPoonen/ are the import closure of
+      OdlyzkoPoonen.MainResults from this 0BSD repository at commit e79540e. Its README
+      says the code was written by GPT-6 Astra with Constantin Kogler as responsible
+      maintainer. Changes: ported to the Lean module system (module, public import,
+      @[expose] public section), import paths moved under FCPalomar.Green93, one missing
+      Mathlib import added, and linter clean-ups for Mathlib ccbef15e (letI to let, unused
+      tactics and simp arguments). Proofs are otherwise unchanged. Each vendored file
+      records its origin in a header comment. The bridge in Solution.lean is new.
+  - title: "Formal Conjectures: FormalConjectures/GreensOpenProblems/93.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/GreensOpenProblems/93.lean"
+    relationship: "builds-on"
+    note: >-
+      The Challenge copies green_93 and the definitions monicPoly and irreducibleProb
+      verbatim from this file at commit e1528c85. The upstream declaration is sorry at
+      that commit.
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.PR"
+  msc2020:
+    - "11R09"
+    - "11C08"
+    - "60C05"
+
+status:
+  scope: >-
+    The selected theorem is Green93.green_93. Its statement and definitions are copied
+    verbatim from Formal Conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Green93.green_93"
+      file: "FCPalomar/Green93/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "FCPalomar/Green93/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code (Anthropic) ported the vendored library, wrote the bridge and this
+        package under the direction of Wentao Li. Wentao Li is the human maintainer of
+        this package.
+    - method: "agent"
+      models:
+        - "GPT-6 Astra"
+      framework: "not available"
+      tool_setup: >-
+        According to the README of ckkogler/odlyzko-poonen-lean, GPT-6 Astra wrote the
+        vendored library's code, with Constantin Kogler as responsible maintainer.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material. The mathematics is Constantin Kogler's.
+
+fidelity:
+  divergences: >-
+    None. The Challenge copies the Formal Conjectures statement and definitions
+    verbatim; only the FormalConjecturesUtil import, attributes, API lemmas and
+    unrelated declarations are left out.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Checks by AI agents only: a strict build with no warnings, an axiom check of the
+    selected theorem, a check that the Challenge declarations appear verbatim in
+    Solution, and a local Comparator run. No independent human review is claimed for
+    the bridge or the vendored library.
+
+alignment:
+  namespace: "Green93"
+  statements:
+    - source: >-
+        For uniformly random binary monic polynomials of degree n with constant
+        coefficient one, the probability of irreducibility tends to one.
+      lean: "Green93.green_93"
+      module: "FCPalomar.Green93.Solution"
+      status: "proved"

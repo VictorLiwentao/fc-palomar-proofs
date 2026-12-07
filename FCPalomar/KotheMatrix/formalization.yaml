@@ -1,0 +1,212 @@
+version: "v0.4"
+
+project:
+  name: "The Köthe conjecture is false, in Köthe's form and in Krempa's matrix forms"
+  description: >-
+    There is a ring R (a unital algebra over the algebraic closure of F_2), a nil
+    two-sided ideal I of R and a 2 × 2 matrix with entries in I that is not nilpotent.
+    With Krempa's implications this refutes all five forms of the Köthe conjecture
+    stated in Formal Conjectures: sums of nil left ideals are nil; nil left ideals lie
+    in the Köthe radical; M_n(I) is nil for nil I; M_2(I) is nil for nil I; and the
+    Köthe radical of M_n(R) is M_n(Nil*(R)).
+  authors:
+    - "Wentao Li"
+  responsible_maintainers:
+    - "Wentao Li"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A counterexample to Köthe's conjecture and a question of Rowen"
+    authors:
+      - "Tom Adamczewski"
+      - "Bernhard Böhmler"
+      - "René Marczinzik"
+    id: "arXiv:2609.07996"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Human-written account of the counterexample: a nil algebra whose 2 × 2 matrix ring
+      contains a non-nilpotent matrix with nil entries, refuting Köthe's conjecture. The
+      paper works over any countable field; the Lean proof uses the algebraic closure of
+      F_2.
+  - title: "Logical connections between some open problems concerning nil rings"
+    authors:
+      - "Jan Krempa"
+    id: "Fund. Math. 76 (1972) 121-130, doi:10.4064/fm-76-2-121-130"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Equivalence of Köthe's conjecture with the matrix forms. The package uses the
+      implications from each form to the general matrix form.
+  - title: "The Köthe conjecture via point modules"
+    authors:
+      - "B. Greenfeld"
+      - "B. King"
+      - "L. Vendramin"
+    id: "arXiv:2609.15080"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      An independent counterexample to Köthe's conjecture.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Wikipedia/Koethe.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/pull/9378"
+    relationship: "builds-on"
+    note: >-
+      The Challenge copies the definitions and statements of this file as changed by PR
+      #9378 (on top of commit e1528c85), where the five forms are stated negated with
+      sorry. The Solution also copies the implications between the forms, with their
+      proofs, from that file.
+  - title: "tadamcz/koethe: Machine-checked disproof of the Köthe conjecture in Lean 4"
+    authors:
+      - "Tom Adamczewski"
+    id: "https://github.com/tadamcz/koethe/tree/2463511ec0111a8decac6d5cfdf761a8cf783314"
+    relationship: "adapts"
+    note: >-
+      Koethe/Resolutions/Koethe.lean (Apache-2.0), written by a pre-release version of
+      GPT-6 Astra in Epoch AI's LeanOpenProblems run, is copied into Solution.lean and
+      ported from Lean v4.28.0 / Mathlib v4.28.0 to Lean v4.35.0 / Mathlib ccbef15e.
+
+classification:
+  arxiv:
+    - "math.RA"
+  msc2020:
+    - "16N40"
+    - "16S50"
+
+status:
+  scope: >-
+    The selected theorems are the five negated forms of the Köthe conjecture in
+    namespace Koethe. The definitions and statements are copied from
+    FormalConjectures/Wikipedia/Koethe.lean as changed by
+    google-deepmind/formal-conjectures#9378.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Koethe.KotheConjecture"
+      file: "FCPalomar/KotheMatrix/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "FCPalomar/KotheMatrix/comparator.json"
+    - declaration: "Koethe.KotherConjecture.variants.le_KotherRadical"
+      file: "FCPalomar/KotheMatrix/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "FCPalomar/KotheMatrix/comparator.json"
+    - declaration: "Koethe.KotherConjecture.variants.general_matrix"
+      file: "FCPalomar/KotheMatrix/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "FCPalomar/KotheMatrix/comparator.json"
+    - declaration: "Koethe.KotherConjecture.variants.two_by_two_matrix"
+      file: "FCPalomar/KotheMatrix/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "FCPalomar/KotheMatrix/comparator.json"
+    - declaration: "Koethe.KotherConjecture.variants.matrixOver_KotherRadical"
+      file: "FCPalomar/KotheMatrix/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "FCPalomar/KotheMatrix/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "GPT-6 Astra (pre-release)"
+      framework: "Epoch AI LeanOpenProblems"
+      tool_setup: >-
+        The counterexample construction and its Lean proof (KoetheProofPart01 to
+        KoetheProofPart20 of Solution.lean) were written autonomously by a pre-release
+        version of GPT-6 Astra (OpenAI) in Epoch AI's LeanOpenProblems evaluation run
+        wikipedia-vega-1000usd (2026-09), as published by Tom Adamczewski in
+        tadamcz/koethe.
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code (Anthropic) ported that proof to Lean 4.35 / Mathlib ccbef15e, added
+        the transport to Formal Conjectures' statements and assembled this package under
+        the direction of Wentao Li, the maintainer.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material: the core proof is AI-written. The mathematics is
+    credited to the authors listed under sources and related_formalizations.
+
+fidelity:
+  divergences: >-
+    None. The Challenge copies the definitions and the five statements verbatim from
+    FormalConjectures/Wikipedia/Koethe.lean as changed by
+    google-deepmind/formal-conjectures#9378 (on top of commit e1528c85); only the
+    FormalConjecturesUtil import, attributes, API lemmas, implications and unrelated
+    declarations of that file are left out.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Checks by AI agents only: a strict build with no warnings, an axiom check of the
+    selected theorems, a check that the Challenge declarations appear verbatim in
+    Solution, and a review of the statement against its source by a separate agent. No
+    independent human review is claimed.
+
+alignment:
+  namespace: "Koethe"
+  statements:
+    - source: >-
+        Köthe's conjecture: in any ring, the sum of two nil left ideals is nil. It is
+        false: there is a ring with nil left ideals whose sum is not nil.
+      lean: "Koethe.KotheConjecture"
+      module: "FCPalomar.KotheMatrix.Solution"
+      status: "proved"
+    - source: >-
+        Equivalent form of Köthe's conjecture (Krempa): every nil left ideal is
+        contained in the Köthe radical, the largest nil two-sided ideal. It is false.
+      lean: "Koethe.KotherConjecture.variants.le_KotherRadical"
+      module: "FCPalomar.KotheMatrix.Solution"
+      status: "proved"
+    - source: >-
+        Matrix form of Köthe's conjecture (Krempa): if I is a nil ideal of R, then
+        M_n(I) is a nil ideal of M_n(R) for every n. It is false: some M_2(I) contains a
+        matrix that is not nilpotent.
+      lean: "Koethe.KotherConjecture.variants.general_matrix"
+      module: "FCPalomar.KotheMatrix.Solution"
+      status: "proved"
+    - source: >-
+        2 × 2 matrix form of Köthe's conjecture (Krempa): if I is a nil ideal of R, then
+        M_2(I) is a nil ideal of M_2(R). It is false.
+      lean: "Koethe.KotherConjecture.variants.two_by_two_matrix"
+      module: "FCPalomar.KotheMatrix.Solution"
+      status: "proved"
+    - source: >-
+        Matrix form of Köthe's conjecture (Krempa): the Köthe radical of M_n(R) is
+        M_n(Nil*(R)). It is false.
+      lean: "Koethe.KotherConjecture.variants.matrixOver_KotherRadical"
+      module: "FCPalomar.KotheMatrix.Solution"
+      status: "proved"

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "FCPalomar.KotheMatrix.Challenge",
+  "solution_module": "FCPalomar.KotheMatrix.Solution",
+  "theorem_names": [
+    "Koethe.KotheConjecture",
+    "Koethe.KotherConjecture.variants.le_KotherRadical",
+    "Koethe.KotherConjecture.variants.general_matrix",
+    "Koethe.KotherConjecture.variants.two_by_two_matrix",
+    "Koethe.KotherConjecture.variants.matrixOver_KotherRadical"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,127 @@
+version: "v0.4"
+
+project:
+  name: "Cookson Hills series: convergence from the Flint Hills series"
+  description: >-
+    If the Flint Hills series sum csc(n)^2/n^3 converges, then the Cookson Hills series
+    sum sec(n)^2/n^3 converges, by comparison with the even-indexed Flint Hills terms:
+    sec^2(m)/m^3 <= 32 csc^2(2m)/(2m)^3.
+  authors:
+    - "Wentao Li"
+  responsible_maintainers:
+    - "Wentao Li"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Cookson Hills Series"
+    authors:
+      - "Eric W. Weisstein"
+    id: "https://mathworld.wolfram.com/CooksonHillsSeries.html"
+    type: "web discussion"
+    location: "main text"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      States that the Cookson Hills series converges by comparison with the even-indexed
+      terms of the Flint Hills series, each term being at most 32 times the
+      corresponding Flint Hills term.
+  - title: "On convergence of the Flint Hills series"
+    authors:
+      - "Max A. Alekseyev"
+    id: "arXiv:1104.5100"
+    type: "paper"
+    location: "Introduction"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Background on the Flint Hills series and its relation to the irrationality measure
+      of pi.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Wikipedia/FlintCooksonHills.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/691719db2653905d5fa0775408370fb058e4c59f/FormalConjectures/Wikipedia/FlintCooksonHills.lean"
+    relationship: "builds-on"
+    note: >-
+      The Challenge copies the statements of flint_hills_series_converges (as the
+      hypothesis) and cookson_hills_series_converges (as the conclusion) verbatim from
+      this file at commit 691719db. Both are `sorry` at that commit.
+  - title: "Flint Hills and Cookson Hills (Lean)"
+    authors:
+      - "Ryan Matthew Casper"
+    id: "https://github.com/Mattie/math/tree/main/formalizations/FlintCooksonHills"
+    relationship: "independent"
+    note: >-
+      An independent Lean formalization of the same comparison, which also proves both
+      series converge using OpenAI's formal proof of Flint Hills convergence.
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CA"
+  msc2020:
+    - "40A05"
+    - "11J82"
+
+status:
+  scope: >-
+    The selected theorem is cookson_hills_series_converges_of_flint_hills, a conditional
+    proof of the Formal Conjectures statement cookson_hills_series_converges from
+    flint_hills_series_converges; it uses only Mathlib definitions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "FlintCooksonHills.cookson_hills_series_converges_of_flint_hills"
+      file: "FCPalomar/CooksonHills/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "FCPalomar/CooksonHills/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code (Anthropic) wrote the Lean proof and this package under the
+        direction of Wentao Li, with independent agent review of the statement against
+        its source. Wentao Li is the human author and maintainer.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material. The mathematics is credited to the original authors
+    listed under sources.
+
+fidelity:
+  divergences: >-
+    None in the statements. The Challenge combines two Formal Conjectures statements
+    verbatim: the Flint Hills statement is the hypothesis and the Cookson Hills
+    statement is the conclusion. Only the FormalConjecturesUtil import and attributes
+    are left out.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Checks by AI agents only: a strict build with no warnings, an axiom check of the
+    selected theorems, a check that the Challenge declarations appear verbatim in
+    Solution, and a review of the statement against its source by a separate agent. No
+    independent human review is claimed.
+
+alignment:
+  namespace: "FlintCooksonHills"
+  statements:
+    - source: >-
+        The Cookson Hills series converges by comparison with the even-indexed terms of
+        the Flint Hills series.
+      lean: "FlintCooksonHills.cookson_hills_series_converges_of_flint_hills"
+      module: "FCPalomar.CooksonHills.Solution"
+      status: "proved"
