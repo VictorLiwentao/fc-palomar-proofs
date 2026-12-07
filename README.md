@@ -4,8 +4,12 @@ This repository holds 76 independent [Palomar](https://palomar-registry.org/) pa
 Each package proves statements from
 [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures),
 or statements proposed for it, in Lean 4 with Mathlib. The mathematics in every package is due to
-the authors cited in its `formalization.yaml` and `README.md`. The Lean proofs are by Wentao Li,
-written with AI assistance (Claude Code, Claude Opus 5.5; for `OeisA381355`, also a Cursor agent).
+the authors cited in its `formalization.yaml` and `README.md`. Unless a package's `README.md` says
+otherwise, its Lean proof is by Wentao Li, written with AI assistance (Claude Code, Claude Opus
+5.5; for `OeisA381355`, also a Cursor agent). These packages port a Lean proof by other authors:
+
+- `FCPalomar/KotheMatrix`: the counterexample is Tom Adamczewski's Lean proof ([tadamcz/koethe](https://github.com/tadamcz/koethe)), written by a pre-release version of GPT-6 Astra in an Epoch AI evaluation run. This package contributes the port from Lean v4.28.0 to v4.35.0 and the link to the five Formal Conjectures forms through Krempa's implications, whose Lean proofs are from Formal Conjectures.
+- `FCPalomar/Green93`: the proof is Constantin Kogler's Lean library ([ckkogler/odlyzko-poonen-lean](https://github.com/ckkogler/odlyzko-poonen-lean) at `e79540e23d591907eed55268f1ada10340d1de69`), whose README says GPT-6 Astra wrote the code. This package contributes the port to the Lean module system and Mathlib `ccbef15e`, and the bridge in `Solution.lean` from Kogler's statement to the Formal Conjectures statement.
 
 ## Layout
 
@@ -114,9 +118,11 @@ lake build
 ## Licence
 
 Apache License 2.0, see `LICENSE`. Statements and definitions copied from Formal Conjectures are
-also under Apache-2.0 (The Formal Conjectures Authors). Three packages include code from other
+also under Apache-2.0 (The Formal Conjectures Authors). Five packages include code from other
 authors:
 
 - `FCPalomar/GowersLongPow` contains code adapted from Daniel Puri under the MIT licence; the MIT notice is kept in `Solution.lean`.
-- `FCPalomar/BellPeriod` contains Touchard's congruence adapted from karlesmarin/formalizations (Apache-2.0), whose file lists Carles Marín and Claude (AI assistant) as authors; the copyright line is kept in `Solution.lean`.
 - `FCPalomar/Erdos494` contains lemmas adapted from Linmiao Xu (linrock/math-proofs, Apache-2.0); the copyright line is kept in `Solution.lean`.
+- `FCPalomar/BellPeriod` contains Touchard's congruence adapted from karlesmarin/formalizations (Apache-2.0), whose file lists Carles Marín and Claude (AI assistant) as authors; the copyright line is kept in `Solution.lean`.
+- `FCPalomar/KotheMatrix` contains Tom Adamczewski's proof from tadamcz/koethe (Apache-2.0, Copyright 2026 Tom Adamczewski / Epoch AI), ported to Lean v4.35; the copyright line is kept in `Solution.lean`.
+- `FCPalomar/Green93` contains Constantin Kogler's library from ckkogler/odlyzko-poonen-lean (0BSD) in `OdlyzkoPoonen/`; each file keeps a header that names the source commit.

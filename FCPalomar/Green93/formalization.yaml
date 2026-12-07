@@ -44,7 +44,7 @@ related_formalizations:
     relationship: "adapts"
     note: >-
       The 181 files under FCPalomar/Green93/OdlyzkoPoonen/ are the import closure of
-      OdlyzkoPoonen.MainResults from this 0BSD repository at commit e79540e. Its README
+      OdlyzkoPoonen.MainResults from this 0BSD repository at commit e79540e23d591907eed55268f1ada10340d1de69. Its README
       says the code was written by GPT-6 Astra with Constantin Kogler as responsible
       maintainer. Changes: ported to the Lean module system (module, public import,
       @[expose] public section), import paths moved under FCPalomar.Green93, one missing
