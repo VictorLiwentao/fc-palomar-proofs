@@ -1,0 +1,13 @@
+{
+  "challenge_module": "FCPalomar.OQP15GurvitsBarnum.Challenge",
+  "solution_module": "FCPalomar.OQP15GurvitsBarnum.Solution",
+  "theorem_names": [
+    "OpenQuantumProblem15.separability_from_spectrum.variants.purity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

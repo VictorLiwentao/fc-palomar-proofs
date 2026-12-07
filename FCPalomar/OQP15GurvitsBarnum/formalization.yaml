@@ -1,0 +1,139 @@
+version: "v0.4"
+
+project:
+  name: "Open Quantum Problem 15: the Gurvits–Barnum purity criterion"
+  description: >-
+    A state rho on C^N ⊗ C^M with purity tr rho^2 <= 1/(NM - 1) is separable, so it is
+    absolutely separable (Gurvits and Barnum 2002, Corollary 3). Antony Lewis's Lean
+    proof of the Gurvits–Barnum separable ball is vendored, strengthened to traceless
+    perturbations, and bridged to the Formal Conjectures statement.
+  authors:
+    - "Wentao Li"
+  responsible_maintainers:
+    - "Wentao Li"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Largest separable balls around the maximally mixed bipartite quantum state"
+    authors:
+      - "Leonid Gurvits"
+      - "Howard Barnum"
+    id: "https://doi.org/10.1103/PhysRevA.66.062311"
+    type: "paper"
+    location: "Corollary 3"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Phys. Rev. A 66, 062311 (2002); arXiv:quant-ph/0204159. Finds the largest
+      separable balls around the identity in the spectral l_p norms; for the
+      Hilbert–Schmidt norm the radius is 1. Corollary 3 deduces that a bipartite state
+      with purity tr rho^2 <= 1/(d - 1), d = NM, is separable.
+  - title: "Separability from spectrum"
+    authors:
+      - "Open Quantum Problems"
+    id: "https://oqp.iqoqi.oeaw.ac.at/separability-from-spectrum"
+    type: "web discussion"
+    location: "Problem 15"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Asks which spectra make every state with that spectrum separable. The purity
+      criterion is a known sufficient condition.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/OpenQuantumProblems/15.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/VictorLiwentao/formal-conjectures/blob/c1c2f91358bcbd3526874b9ce4d0fb0f9d3959bd/FormalConjectures/OpenQuantumProblems/15.lean"
+    relationship: "builds-on"
+    note: >-
+      The Challenge copies separability_from_spectrum.variants.purity verbatim from this
+      file, with the definitions IsDensityMatrix, IsSeparable and IsAbsolutelySeparable,
+      at commit c1c2f913 of branch pr/OQP15SeparabilityFromSpectrum
+      (google-deepmind/formal-conjectures pull request 9354). The declaration is `sorry`
+      at that commit.
+  - title: "cmbant/ppt-gme-three-qubit"
+    authors:
+      - "Antony Lewis"
+    id: "https://github.com/cmbant/ppt-gme-three-qubit/tree/256839d8edb9d5acd10131a3b71460b9986c3f87/lean"
+    relationship: "adapts"
+    note: >-
+      The 12 files under FCPalomar/OQP15GurvitsBarnum/GurvitsBarnum/ and
+      FCPalomar/OQP15GurvitsBarnum/FormalResearch/ are the import closure of
+      GurvitsBarnum.Ball from the lean/ directory of this repository at commit
+      256839d8edb9d5acd10131a3b71460b9986c3f87. The code in lean/ is MIT-licensed
+      (Copyright (c) 2026 Antony Lewis); each vendored file keeps the MIT notice and
+      records its origin in a header comment. The files already use the Lean module
+      system and build unchanged on Lean v4.35.0 and Mathlib ccbef15e; the only change
+      is that import paths moved under FCPalomar.OQP15GurvitsBarnum. The traceless
+      strengthening and the bridge in Solution.lean are new.
+
+classification:
+  arxiv:
+    - "quant-ph"
+    - "math.FA"
+  msc2020:
+    - "81P40"
+    - "15B57"
+
+status:
+  scope: >-
+    The selected theorem is
+    OpenQuantumProblem15.separability_from_spectrum.variants.purity, copied verbatim
+    with the definitions IsDensityMatrix, IsSeparable and IsAbsolutelySeparable from
+    Formal Conjectures at commit c1c2f913 (pull request 9354).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "OpenQuantumProblem15.separability_from_spectrum.variants.purity"
+      file: "FCPalomar/OQP15GurvitsBarnum/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "FCPalomar/OQP15GurvitsBarnum/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code (Anthropic) vendored the library, wrote the traceless strengthening,
+        the bridge and this package under the direction of Wentao Li. Wentao Li is the
+        human maintainer of this package.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material. The mathematics is Gurvits's and Barnum's; the vendored
+    Lean proof of the separable ball is Antony Lewis's.
+
+fidelity:
+  divergences: >-
+    None. The Challenge copies the Formal Conjectures statement and definitions
+    verbatim; only the FormalConjecturesUtil import, attributes, test lemmas and
+    unrelated declarations are left out.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Checks by AI agents only: a strict build with no warnings, an axiom check of the
+    selected theorem, a check that the Challenge declarations appear verbatim in
+    Solution, and a local Comparator run. No independent human review is claimed for the
+    traceless strengthening, the bridge or the vendored library.
+
+alignment:
+  namespace: "OpenQuantumProblem15"
+  statements:
+    - source: >-
+        A state rho on C^N ⊗ C^M with tr rho^2 <= 1/(NM - 1) is separable; purity is
+        unitarily invariant, so U rho U^† is separable for every unitary U.
+      lean: "OpenQuantumProblem15.separability_from_spectrum.variants.purity"
+      module: "FCPalomar.OQP15GurvitsBarnum.Solution"
+      status: "proved"

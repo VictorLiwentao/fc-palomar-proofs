@@ -1,0 +1,176 @@
+version: "v0.4"
+
+project:
+  name: "Open Quantum Problem 40: the Golden–Thompson inequality (atlas-lean)"
+  description: >-
+    For positive definite complex matrices A and B, tr exp(log A + log B) <= tr(AB),
+    with exp and log taken by the continuous functional calculus. This is the case n = m
+    = 1 of the lower bound in Open Quantum Problem 40, the Golden–Thompson inequality
+    (Golden 1965, Thompson 1965). The Golden–Thompson proof of
+    facebookresearch/atlas-lean is vendored and bridged to the Formal Conjectures
+    statement.
+  authors:
+    - "Wentao Li"
+  responsible_maintainers:
+    - "Wentao Li"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Lower Bounds for the Helmholtz Function"
+    authors:
+      - "Sidney Golden"
+    id: "https://doi.org/10.1103/PhysRev.137.B1127"
+    type: "paper"
+    location: "Physical Review 137 (4B), B1127–B1128 (1965)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves tr e^(A+B) <= tr(e^A e^B) for Hermitian matrices A, B.
+  - title: "Inequality with Applications in Statistical Mechanics"
+    authors:
+      - "Colin J. Thompson"
+    id: "https://doi.org/10.1063/1.1704727"
+    type: "paper"
+    location: "Journal of Mathematical Physics 6 (11), 1812–1813 (1965)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves the same trace inequality independently of Golden.
+  - title: "Refinement of the Bessis-Moussa-Villani conjecture"
+    authors:
+      - "Open Quantum Problems, IQOQI Vienna"
+    id: "https://oqp.iqoqi.oeaw.ac.at/refinement-of-the-bessis-moussa-villani-conjecture"
+    type: "web discussion"
+    location: "Problem 40"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      States the conjectured lower bound p_nm(A, B) >= tr exp(n log A + m log B) and
+      notes that for n = m = 1 it reduces to the Golden–Thompson inequality.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/OpenQuantumProblems/40.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/VictorLiwentao/formal-conjectures/blob/97bccba6192ebfe4e2f3ec4049914cd8e43c71f0/FormalConjectures/OpenQuantumProblems/40.lean"
+    relationship: "builds-on"
+    note: >-
+      The Challenge copies refined_bmv.variants.golden_thompson verbatim from this file
+      at commit 97bccba6 of branch pr/OQP40RefinedBMV
+      (google-deepmind/formal-conjectures pull request 9355). The statement uses no
+      definitions of the file. The declaration is `sorry` at that commit.
+  - title: "facebookresearch/atlas-lean"
+    authors:
+      - "Meta Platforms, Inc. and affiliates"
+    id: "https://github.com/facebookresearch/atlas-lean/tree/d24183892a69db8c643952f7d335601c241eb883"
+    relationship: "adapts"
+    note: >-
+      The 4 files under FCPalomar/OQP40GoldenThompson/Atlas/ are the import closure of
+      MathlibExt.LinearAlgebra.Matrix.GoldenThompsonInequality from this repository at
+      commit d24183892a69db8c643952f7d335601c241eb883: GoldenThompsonInequality.lean and
+      GoldenThompson.lean (committed by Vivien Cabannes, with co-author trailers for
+      Claude Opus 5.5 and Codex), TrotterProductFormula.lean and
+      Factorizations/Schur.lean (committed by Adam Kiezun). The repository is
+      Apache-2.0, copyright Meta Platforms, Inc. and affiliates; its LICENSE file adds
+      the notice "Codebase is not intended for use to train, fine-tune, distill,
+      evaluate, or otherwise develop ML models". Its README says the library was
+      generated with the AutoformBot autoformalization pipeline. Changes: import paths
+      moved under FCPalomar.OQP40GoldenThompson.Atlas; for Lean v4.35.0 and Mathlib
+      ccbef15e (the source targets Lean v4.36.0), the deprecated import
+      Mathlib.Data.Complex.Basic is replaced by Mathlib.Basic.Complex.Basic and a
+      private backport of Matrix.trace_mul_pow_comm is added. Proofs are otherwise
+      unchanged. Each vendored file keeps its original copyright header and records its
+      origin in a header comment. The bridge in Solution.lean is new.
+  - title: "quantum-atlas-ai/qatlib"
+    authors:
+      - "Qatlib Contributors"
+    id: "https://github.com/quantum-atlas-ai/qatlib/blob/70cd56c9acc34b252bae8bc44fa8ed7329d655c2/Qatlib/Concepts/MatrixWeights/WeightsCore.lean"
+    relationship: "independent"
+    note: >-
+      An independent Lean proof of the Golden–Thompson inequality for Hermitian
+      matrices, matrix_mw_golden_thompson_trace_potential (Apache-2.0, Lean v4.35.0). It
+      uses Schatten-norm Hölder bounds from Physlib's QuantumInfo library and a dyadic
+      Lie product limit. It is not used here: its import closure is 84 files and about
+      37,000 lines.
+
+classification:
+  arxiv:
+    - "math.FA"
+    - "math-ph"
+    - "quant-ph"
+  msc2020:
+    - "15A45"
+    - "15A16"
+    - "47A63"
+
+status:
+  scope: >-
+    The selected theorem is OpenQuantumProblem40.refined_bmv.variants.golden_thompson,
+    copied verbatim from Formal Conjectures at commit 97bccba6 (pull request 9355). The
+    other statements of Open Quantum Problem 40 are not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "OpenQuantumProblem40.refined_bmv.variants.golden_thompson"
+      file: "FCPalomar/OQP40GoldenThompson/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "FCPalomar/OQP40GoldenThompson/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code (Anthropic) ported the vendored library, wrote the bridge and this
+        package under the direction of Wentao Li. Wentao Li is the human maintainer of
+        this package.
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+        - "Codex"
+      framework: "AutoformBot"
+      tool_setup: >-
+        According to the README of facebookresearch/atlas-lean, the library was
+        generated with the AutoformBot autoformalization pipeline. The commit that adds
+        the vendored Golden–Thompson proof has co-author trailers for Claude Opus 5.5
+        and Codex.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material. The mathematics is Golden's and Thompson's; the vendored
+    Lean proof is from facebookresearch/atlas-lean.
+
+fidelity:
+  divergences: >-
+    None. The Challenge copies the Formal Conjectures statement verbatim; it uses no
+    definitions of that file. Only the FormalConjecturesUtil import, attributes, test
+    lemmas and unrelated declarations are left out.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Checks by AI agents only: a strict build with no warnings, an axiom check of the
+    selected theorem, a check that the Challenge declaration appears verbatim in
+    Solution, and a local Comparator run. No independent human review is claimed for the
+    bridge or the vendored library.
+
+alignment:
+  namespace: "OpenQuantumProblem40"
+  statements:
+    - source: >-
+        For positive definite matrices A and B, tr exp(log A + log B) <= tr(AB), that
+        is, the Golden–Thompson inequality tr e^(H+K) <= tr(e^H e^K) with H = log A and
+        K = log B.
+      lean: "OpenQuantumProblem40.refined_bmv.variants.golden_thompson"
+      module: "FCPalomar.OQP40GoldenThompson.Solution"
+      status: "proved"

@@ -1,6 +1,6 @@
 # Lean proofs of Formal Conjectures statements, packaged for Palomar
 
-This repository holds 77 independent [Palomar](https://palomar-registry.org/) packages.
+This repository holds 79 independent [Palomar](https://palomar-registry.org/) packages.
 Each package proves statements from
 [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures),
 or statements proposed for it, in Lean 4 with Mathlib. The mathematics in every package is due to
@@ -11,6 +11,8 @@ otherwise, its Lean proof is by Wentao Li, written with AI assistance (Claude Co
 - `FCPalomar/KotheMatrix`: the counterexample is Tom Adamczewski's Lean proof ([tadamcz/koethe](https://github.com/tadamcz/koethe)), written by a pre-release version of GPT-6 Astra in an Epoch AI evaluation run. This package contributes the port from Lean v4.28.0 to v4.35.0 and the link to the five Formal Conjectures forms through Krempa's implications, whose Lean proofs are from Formal Conjectures.
 - `FCPalomar/Green93`: the proof is Constantin Kogler's Lean library ([ckkogler/odlyzko-poonen-lean](https://github.com/ckkogler/odlyzko-poonen-lean) at `e79540e23d591907eed55268f1ada10340d1de69`), whose README says GPT-6 Astra wrote the code. This package contributes the port to the Lean module system and Mathlib `ccbef15e`, and the bridge in `Solution.lean` from Kogler's statement to the Formal Conjectures statement.
 - `FCPalomar/Green77Heilbronn`: the construction is OpenAI's Lean proof ([openai/math](https://github.com/openai/math) at `adc7f1241b42e322a6451854ab7e4b4c146bf78a`, `lean/OAI/Geometry/HeilbronnTriangle`). This package contributes the port to the Lean module system, Lean v4.35.0 and Mathlib `ccbef15e`, and the bridge in `Solution.lean` to the Formal Conjectures statement.
+- `FCPalomar/OQP15GurvitsBarnum`: the separable ball is Antony Lewis's Lean proof ([cmbant/ppt-gme-three-qubit](https://github.com/cmbant/ppt-gme-three-qubit) at `256839d8edb9d5acd10131a3b71460b9986c3f87`). This package contributes the traceless strengthening and the bridge in `Solution.lean` to the Formal Conjectures statement.
+- `FCPalomar/OQP40GoldenThompson`: the inequality is the Lean proof of [facebookresearch/atlas-lean](https://github.com/facebookresearch/atlas-lean) at `d24183892a69db8c643952f7d335601c241eb883`. This package contributes the port to Lean v4.35.0 and Mathlib `ccbef15e` and the bridge in `Solution.lean` to the Formal Conjectures statement.
 
 ## Layout
 
@@ -73,7 +75,9 @@ The selected project is the repository root.
 | [`KotheMatrix`](FCPalomar/KotheMatrix/README.md) | The Köthe conjecture is false, in Köthe's form and in Krempa's matrix forms | 5 |
 | [`MeynielTree`](FCPalomar/MeynielTree/README.md) | Meyniel's conjecture for trees: trees are cop-win | 1 |
 | [`MosN8`](FCPalomar/MosN8/README.md) | McCarthy–Osburn–Straub Conjecture 1.3 for σ₈, with a shifted companion | 2 |
+| [`OQP15GurvitsBarnum`](FCPalomar/OQP15GurvitsBarnum/README.md) | Open Quantum Problem 15: the Gurvits–Barnum purity criterion | 1 |
 | [`OQP40ChaLee`](FCPalomar/OQP40ChaLee/README.md) | Open Quantum Problem 40: the upper bound of the refined BMV conjecture fails (Cha and Lee) | 1 |
+| [`OQP40GoldenThompson`](FCPalomar/OQP40GoldenThompson/README.md) | Open Quantum Problem 40: the Golden–Thompson inequality (atlas-lean) | 1 |
 | [`OeisA000464`](FCPalomar/OeisA000464/README.md) | OEIS A000464: Bala's conjectures for sin x / cos 2x; conjecture 1) refuted and corrected, with the period λ(k) | 17 |
 | [`OeisA002439`](FCPalomar/OeisA002439/README.md) | OEIS A002439: Bala's conjectures 3)–5) and the formula mod 1152; conjecture 6) refuted, with its exact range | 14 |
 | [`OeisA003024`](FCPalomar/OeisA003024/README.md) | OEIS A003024 and A188457: Bala's exp-integrality conjectures, with Gauss congruences for every q | 4 |
@@ -120,7 +124,7 @@ lake build
 ## Licence
 
 Apache License 2.0, see `LICENSE`. Statements and definitions copied from Formal Conjectures are
-also under Apache-2.0 (The Formal Conjectures Authors). Six packages include code from other
+also under Apache-2.0 (The Formal Conjectures Authors). Eight packages include code from other
 authors:
 
 - `FCPalomar/GowersLongPow` contains code adapted from Daniel Puri under the MIT licence; the MIT notice is kept in `Solution.lean`.
@@ -129,3 +133,5 @@ authors:
 - `FCPalomar/KotheMatrix` contains Tom Adamczewski's proof from tadamcz/koethe (Apache-2.0, Copyright 2026 Tom Adamczewski / Epoch AI), ported to Lean v4.35; the copyright line is kept in `Solution.lean`.
 - `FCPalomar/Green93` contains Constantin Kogler's library from ckkogler/odlyzko-poonen-lean (0BSD) in `OdlyzkoPoonen/`; each file keeps a header that names the source commit.
 - `FCPalomar/Green77Heilbronn` contains OpenAI's Heilbronn triangle library from openai/math (Apache-2.0) in `OAI/`; each file keeps a header that names the source commit.
+- `FCPalomar/OQP15GurvitsBarnum` contains Antony Lewis's Gurvits–Barnum separable-ball proof from cmbant/ppt-gme-three-qubit (MIT) in `GurvitsBarnum/` and `FormalResearch/`; each file keeps the MIT notice and names the source commit.
+- `FCPalomar/OQP40GoldenThompson` contains the Golden–Thompson proof of facebookresearch/atlas-lean (Copyright Meta Platforms, Inc. and affiliates; Apache-2.0, with a notice that the codebase is not intended for use to train, fine-tune, distill, evaluate, or otherwise develop ML models) in `Atlas/`; each file keeps its copyright header, the notice and the source commit.
