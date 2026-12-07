@@ -1,6 +1,6 @@
 # Lean proofs of Formal Conjectures statements, packaged for Palomar
 
-This repository holds 76 independent [Palomar](https://palomar-registry.org/) packages.
+This repository holds 77 independent [Palomar](https://palomar-registry.org/) packages.
 Each package proves statements from
 [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures),
 or statements proposed for it, in Lean 4 with Mathlib. The mathematics in every package is due to
@@ -10,6 +10,7 @@ otherwise, its Lean proof is by Wentao Li, written with AI assistance (Claude Co
 
 - `FCPalomar/KotheMatrix`: the counterexample is Tom Adamczewski's Lean proof ([tadamcz/koethe](https://github.com/tadamcz/koethe)), written by a pre-release version of GPT-6 Astra in an Epoch AI evaluation run. This package contributes the port from Lean v4.28.0 to v4.35.0 and the link to the five Formal Conjectures forms through Krempa's implications, whose Lean proofs are from Formal Conjectures.
 - `FCPalomar/Green93`: the proof is Constantin Kogler's Lean library ([ckkogler/odlyzko-poonen-lean](https://github.com/ckkogler/odlyzko-poonen-lean) at `e79540e23d591907eed55268f1ada10340d1de69`), whose README says GPT-6 Astra wrote the code. This package contributes the port to the Lean module system and Mathlib `ccbef15e`, and the bridge in `Solution.lean` from Kogler's statement to the Formal Conjectures statement.
+- `FCPalomar/Green77Heilbronn`: the construction is OpenAI's Lean proof ([openai/math](https://github.com/openai/math) at `adc7f1241b42e322a6451854ab7e4b4c146bf78a`, `lean/OAI/Geometry/HeilbronnTriangle`). This package contributes the port to the Lean module system, Lean v4.35.0 and Mathlib `ccbef15e`, and the bridge in `Solution.lean` to the Formal Conjectures statement.
 
 ## Layout
 
@@ -66,6 +67,7 @@ The selected project is the repository root.
 | [`Erdos983`](FCPalomar/Erdos983/README.md) | Erdős Problem 983: the Erdős–Straus upper bound f(π(n)+1, n) <= 2π(√n)+1 | 1 |
 | [`GowersLongPow`](FCPalomar/GowersLongPow/README.md) | Gowers–Long: F(n) = n^α implies F(m) >= m^β eventually for β < α | 1 |
 | [`GowersLongSquare`](FCPalomar/GowersLongSquare/README.md) | Gowers–Long: F(n) ≥ n^{3/2} when n is a perfect square | 1 |
+| [`Green77Heilbronn`](FCPalomar/Green77Heilbronn/README.md) | Ben Green's Open Problem 77: no almost n^(-2) Heilbronn bound (OpenAI) | 1 |
 | [`Green93`](FCPalomar/Green93/README.md) | Ben Green's Open Problem 93: the Odlyzko–Poonen conjecture (Kogler) | 1 |
 | [`Kolberg`](FCPalomar/Kolberg/README.md) | Kolberg's theorem: the partition function takes each parity infinitely often | 1 |
 | [`KotheMatrix`](FCPalomar/KotheMatrix/README.md) | The Köthe conjecture is false, in Köthe's form and in Krempa's matrix forms | 5 |
@@ -118,7 +120,7 @@ lake build
 ## Licence
 
 Apache License 2.0, see `LICENSE`. Statements and definitions copied from Formal Conjectures are
-also under Apache-2.0 (The Formal Conjectures Authors). Five packages include code from other
+also under Apache-2.0 (The Formal Conjectures Authors). Six packages include code from other
 authors:
 
 - `FCPalomar/GowersLongPow` contains code adapted from Daniel Puri under the MIT licence; the MIT notice is kept in `Solution.lean`.
@@ -126,3 +128,4 @@ authors:
 - `FCPalomar/BellPeriod` contains Touchard's congruence adapted from karlesmarin/formalizations (Apache-2.0), whose file lists Carles Marín and Claude (AI assistant) as authors; the copyright line is kept in `Solution.lean`.
 - `FCPalomar/KotheMatrix` contains Tom Adamczewski's proof from tadamcz/koethe (Apache-2.0, Copyright 2026 Tom Adamczewski / Epoch AI), ported to Lean v4.35; the copyright line is kept in `Solution.lean`.
 - `FCPalomar/Green93` contains Constantin Kogler's library from ckkogler/odlyzko-poonen-lean (0BSD) in `OdlyzkoPoonen/`; each file keeps a header that names the source commit.
+- `FCPalomar/Green77Heilbronn` contains OpenAI's Heilbronn triangle library from openai/math (Apache-2.0) in `OAI/`; each file keeps a header that names the source commit.

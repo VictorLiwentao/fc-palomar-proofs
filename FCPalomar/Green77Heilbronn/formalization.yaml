@@ -1,0 +1,149 @@
+version: "v0.4"
+
+project:
+  name: "Ben Green's Open Problem 77: no almost n^(-2) Heilbronn bound (OpenAI)"
+  description: >-
+    There is no o(n) -> 0 with alpha(n) << n^(-2+o(n)), where alpha(n) is the largest
+    minimum triangle area of n non-collinear points in the closed unit disc. OpenAI's
+    Lean construction (an unbounded sequence of sizes n with n points in the unit square
+    whose triangles all have area at least n^(-2+eta), eta > 0) is vendored and bridged
+    to the Formal Conjectures statement.
+  authors:
+    - "Wentao Li"
+  responsible_maintainers:
+    - "Wentao Li"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A power improvement in the Heilbronn triangle lower bound"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-power-improvement-in-the-Heilbronn-triangle-lower-bound-September-25-2026/main.pdf"
+    type: "paper"
+    location: "Theorem 1.1"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      OpenAI Math Release preprint, September 25, 2026. Proves that there are absolute
+      constants eta, c_1 > 0 such that every large n admits n points in the unit square
+      with all triangle areas at least c_1 n^(-2+eta), which refutes the almost n^(-2)
+      upper-bound formulation of Heilbronn's problem.
+  - title: "100 open problems"
+    authors:
+      - "Ben Green"
+    id: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.77"
+    type: "web discussion"
+    location: "Problem 77"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      States the question formalized by green_77.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/GreensOpenProblems/77.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/VictorLiwentao/formal-conjectures/blob/bcde4d37835ce2039fc811b2704195b10c6aa8c9/FormalConjectures/GreensOpenProblems/77.lean"
+    relationship: "builds-on"
+    note: >-
+      The Challenge copies green_77 verbatim from this file, with the definitions it
+      uses: minTriangleArea and α from FormalConjectures/ErdosProblems/507.lean, and the
+      notations ℝ² and ≪, the two instances on ℝ² and triangle_area from
+      FormalConjecturesForMathlib, all at commit bcde4d37 of branch
+      pr/HeilbronnPowerImprovement (google-deepmind/formal-conjectures pull request
+      9396). The declaration is `sorry` at that commit.
+  - title: "openai/math"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean"
+    relationship: "adapts"
+    note: >-
+      The 195 files under FCPalomar/Green77Heilbronn/OAI/ are the import closure of
+      OAI.Geometry.HeilbronnTriangle.Main from the lean/ directory of this Apache-2.0
+      repository at commit adc7f1241b42e322a6451854ab7e4b4c146bf78a. Its README says its
+      manuscripts and supporting proof artifacts were produced by an internal OpenAI
+      model. Its scope note lean/docs/191.md says the Lean construction covers an
+      unbounded sequence of sizes n, while the paper states the bound for every large n;
+      the sequence suffices for green_77. Changes: ported to the Lean module system
+      (module, public import, @[expose] public section) and import paths moved under
+      FCPalomar.Green77Heilbronn; for Lean v4.35.0 and Mathlib ccbef15e, two tactics
+      that the unused-tactic linter flags as doing nothing are removed
+      (AnisotropicPlaneData.lean, AuxiliaryAffineWeights.lean). Proofs are otherwise
+      unchanged. Each vendored file records its origin in a header comment. The bridge
+      in Solution.lean is new.
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.MG"
+  msc2020:
+    - "52C10"
+    - "05D40"
+
+status:
+  scope: >-
+    The selected theorem is Green77.green_77, copied verbatim with the definitions it
+    uses (minTriangleArea, α, triangle_area, the instances on ℝ² and the notations ℝ²
+    and ≪) from Formal Conjectures at commit bcde4d37 (pull request 9396).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Green77.green_77"
+      file: "FCPalomar/Green77Heilbronn/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "FCPalomar/Green77Heilbronn/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code (Anthropic) ported the vendored library, wrote the bridge and this
+        package under the direction of Wentao Li. Wentao Li is the human maintainer of
+        this package.
+    - method: "agent"
+      models: []
+      framework: "not available"
+      tool_setup: >-
+        According to the README of openai/math, its manuscripts and supporting proof
+        artifacts were produced by an internal OpenAI model. The vendored Lean library
+        comes from that repository; the model is not named.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material. The mathematics and the vendored Lean proof are
+    OpenAI's.
+
+fidelity:
+  divergences: >-
+    None. The Challenge copies the Formal Conjectures statement and definitions
+    verbatim; only the FormalConjecturesUtil import, attributes, test lemmas and
+    unrelated declarations are left out.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Checks by AI agents only: a strict build with no warnings, an axiom check of the
+    selected theorem, a check that the Challenge declarations appear verbatim in
+    Solution, and a local Comparator run. No independent human review is claimed for the
+    bridge or the vendored library.
+
+alignment:
+  namespace: "Green77"
+  statements:
+    - source: >-
+        Given n points in the unit disc, there need not be a triangle of area at most
+        n^(-2+o(1)) determined by them: no o(n) -> 0 gives alpha(n) << n^(-2+o(n)).
+      lean: "Green77.green_77"
+      module: "FCPalomar.Green77Heilbronn.Solution"
+      status: "proved"

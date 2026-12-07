@@ -1,0 +1,13 @@
+{
+  "challenge_module": "FCPalomar.Green77Heilbronn.Challenge",
+  "solution_module": "FCPalomar.Green77Heilbronn.Solution",
+  "theorem_names": [
+    "Green77.green_77"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
